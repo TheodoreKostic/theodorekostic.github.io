@@ -187,6 +187,36 @@
                 They provide insight into the sensitivity of the observed signals to various 
                 atmospheric parameters, such as temperature, velocity, and magnetic field strength.
                 My focus is on response functions to the magnetic field strength and orientation.
+                A response function \(R^q_{s,\lambda}(z)\) of the given Stokes parameter \(s\) to the given atmospheric quantity \(q\) 
+                (temperature, pressure, velocity, magnetic field), is defined as a function that maps a small, generally depth-dependent perturbation of the given parameter
+                to the perturbation of the emergent intensity in the given Stokes parameter. That is:
+
+                \[
+                \delta I^+_{s,\lambda}
+                =
+                \int_0^\infty R^q_{s,\lambda}(z)\,\delta q(z)\,dz,
+                \]
+                \tag{3}
+                where \(\delta q(z)\) is the perturbation of the given atmospheric parameter, and we have assumed 
+                that the integration is done in \(z\). One of the first formulations of the response functions (RFs) are due to <a href="https://scixplorer.org/abs/1971SoPh...20....3M/abstract">Mein (1971)</a> and <a href="https://scixplorer.org/abs/1975SoPh...43..289B/abstract">Beckers and Milkey (1975)</a>, 
+                with subsequent extension to the polarized line formation by <a href="https://scixplorer.org/abs/1977A&A....56..111L/abstract">Landi Degl'Innocenti and Landi Degl'Innocenti (1977)</a>.
+                Calculating these response functions usually requires casting the problem on a discrete depth grid. For that, we follow
+                the approach taken by <a href="https://scixplorer.org/abs/2017A%26A...601A.100M/abstract">Milic and van Noort (2017)</a>, that is, 
+                representing the response function of the Stokes parametere \(s\) at the wavelength index \(l\) to the physical parameter \(q\)
+                at the depth \(d\) as:
+                \[
+                R_{s,l,q_d} = \frac{\partial I^+_{s,l}}{\partial q_d}.
+                \tag{4}
+                \]
+                One way to calculate RF numerically is to use finite differences, that is,
+                \[
+                R_{s,l,q_d} = \frac{I^+_{s,l}(\vec{\theta} + \delta q_d) - I^+_{s,l}(\vec{\theta})}{\delta q_d},
+                \tag{5}
+                \]
+                where \(\vec{\theta}\) represents the set of all atmospheric parameters, and \(\delta q_d\) is a small perturbation applied to the parameter \(q\) at depth \(d\).
+                Despite its simplicity, the finite difference approach can be computationally expensive, especially for lines formed in non-local thermodynamic equilibrium (NLTE) conditions,
+                where the so-called forward problem must be solved repeatedly in order to compute the response functions accurately.
+
             </p>
 
         </section>
